@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عالم هيفاء | HAYFA DIGITAL & BOUTIQUE</title>
+  <style>
+    :root {
+      --bg: #110d08;
+      --surface: #1b150e;
+      --card: #241c13;
+      --gold: #e0b252;
+      --gold-soft: #f3d28a;
+      --text: #fff9ee;
+      --muted: #cbb99a;
+      --border: rgba(224, 178, 82, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #271d12, var(--bg) 65%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(17, 13, 8, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--gold-soft);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .btn {
+      background: var(--gold);
+      color: #161008;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn.ghost {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 34px 18px 22px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 1.75rem;
+      color: var(--gold-soft);
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 18px 60px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--gold-soft);
+      background: rgba(224, 178, 82, 0.14);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .item-card h2 {
+      font-size: 1.12rem;
+      margin-bottom: 4px;
+    }
+
+    .item-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .settings-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .settings-panel.open {
+      display: block;
+    }
+
+    .settings-panel h3 {
+      color: var(--gold-soft);
+      margin-bottom: 12px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .cart-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .status-msg {
+      font-size: 0.85rem;
+      color: var(--gold-soft);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" id="brandTitle">عالم هيفاء | HAYFA DIGITAL & BOUTIQUE</div>
+    <div class="header-actions">
+      <button class="btn ghost" id="langToggle" type="button">עברית / العربية</button>
+      <button class="btn ghost" id="settingsBtn" type="button" aria-label="الإعدادات">⚙️</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 id="heroTitle">عالم هيفاء</h1>
+    <p id="heroSubtitle">خدمات رقمية، تصاميم مخصصة، ولمسات بوتيك مختارة بعناية — اطلبي مباشرة عبر واتساب</p>
+  </section>
+
+  <main class="container">
+    <section class="settings-panel" id="settingsPanel">
+      <h3 id="settingsHeading">إعدادات المتجر</h3>
+      <div class="field">
+        <label id="waLabel" for="waPhoneInput">رقم واتساب لاستقبال الطلبات (مع رمز الدولة بدون أصفار بادئة)</label>
+        <input id="waPhoneInput" type="text" placeholder="مثال: 972500000000" />
+      </div>
+      <div class="field">
+        <label id="storeNameLabel" for="storeNameInput">اسم المتجر</label>
+        <input id="storeNameInput" type="text" value="عالم هيفاء | HAYFA DIGITAL & BOUTIQUE" />
+      </div>
+      <button class="btn" id="saveSettingsBtn" type="button">حفظ الإعدادات</button>
+      <div class="status-msg" id="settingsStatus"></div>
+    </section>
+
+    <div class="grid" id="productsGrid"></div>
+  </main>
+
+  <div class="cart-bar">
+    <div>
+      <strong id="cartSummary">السلة: 0 منتجات</strong>
+      <div id="cartTotal" style="color: var(--gold-soft); font-size: 0.9rem;">المجموع: 0 ₪</div>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <button class="btn ghost" id="clearCartBtn" type="button">تفريغ</button>
+      <button class="btn" id="checkoutBtn" type="button">إرسال عبر واتساب</button>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      lang: "ar",
+      waPhone: localStorage.getItem("hayfa_wa_phone") || "",
+      storeName: localStorage.getItem("hayfa_store_name") || "عالم هيفاء | HAYFA DIGITAL & BOUTIQUE",
+      cart: []
+    };
+
+    const products = [
+      {
+        id: 1,
+        tagAr: "خدمات رقمية",
+        tagHe: "שירותים דיגיטליים",
+        nameAr: "تنظيم جداول وتنسيق ملفات",
+        nameHe: "ארגון טבלאות ועיצוב מסמכים",
+        descAr: "ترتيب بيانات، جداول منظمة، ومستندات جاهزة للطباعة أو المشاركة.",
+        descHe: "סידור נתונים, טבלאות מסודרות ומסמכים מוכנים לשיתוף או הדפסה.",
+        price: 80
+      },
+      {
+        id: 2,
+        tagAr: "تصاميم ومناسبات",
+        tagHe: "עיצובים ואירועים",
+        nameAr: "دعوات رقمية وبطاقات تهنئة",
+        nameHe: "הזמנות דיגיטליות וכרטיסי ברכה",
+        descAr: "تصاميم أنيقة للمناسبات والاحتفالات بصيغة جاهزة للإرسال.",
+        descHe: "עיצובים מותאמים לאירועים וחגיגות מוכנים לשליחה.",
+        price: 65
+      },
+      {
+        id: 3,
+        tagAr: "بوتيك",
+        tagHe: "בוטיק",
+        nameAr: "إكسسوارات ولمسات مختارة",
+        nameHe: "אקססוריז ופריטים נבחרים",
+        descAr: "قطع مختارة بعناية لإطلالة مميزة وهدية راقية.",
+        descHe: "פריטים נבחרים בקפידה למראה ייחודי או מתנה.",
+        price: 120
+      }
+    ];
+
+    const i18n = {
+      ar: {
+        dir: "rtl",
+        heroTitle: "عالم هيفاء",
+        heroSubtitle: "خدمات رقمية، تصاميم مخصصة، ولمسات بوتيك مختارة بعناية — اطلبي مباشرة عبر واتساب",
+        addBtn: "أضيفي إلى السلة",
+        cartSummary: (n) => `السلة: ${n} منتجات`,
+        cartTotal: (t) => `المجموع: ${t} ₪`,
+        clearBtn: "تفريغ",
+        checkoutBtn: "إرسال عبر واتساب",
+        settingsHeading: "إعدادات المتجر",
+        waLabel: "رقم واتساب لاستقبال الطلبات (مع رمز الدولة بدون أصفار بادئة)",
+        storeNameLabel: "اسم المتجر",
+        saveBtn: "حفظ الإعدادات",
+        savedMsg: "تم حفظ الإعدادات بنجاح.",
+        emptyCartMsg: "السلة فارغة حالياً. أضيفي منتجاً أولاً.",
+        noPhoneMsg: "يرجى إدخال رقم واتساب من أيقونة الإعدادات ⚙️ أولاً."
+      },
+      he: {
+        dir: "rtl",
+        heroTitle: "העולם של הייפא",
+        heroSubtitle: "שירותים דיגיטליים, עיצובים מותאמים ופריטי בוטיק נבחרים — הזמנה ישירה בוואטסאפ",
+        addBtn: "הוספה לסל",
+        cartSummary: (n) => `בסל: ${n} פריטים`,
+        cartTotal: (t) => `סה״כ: ${t} ₪`,
+        clearBtn: "ניקוי",
+        checkoutBtn: "שליחה בוואטסאפ",
+        settingsHeading: "הגדרות החנות",
+        waLabel: "מספר וואטסאפ לקבלת הזמנות (כולל קידומת מדינה)",
+        storeNameLabel: "שם החנות",
+        saveBtn: "שמירת הגדרות",
+        savedMsg: "ההגדרות נשמרו בהצלחה.",
+        emptyCartMsg: "הסל ריק כרגע. יש להוסיף פריט תחילה.",
+        noPhoneMsg: "יש להזין מספר וואטסאפ דרך אייקון ההגדרות ⚙️ תחילה."
+      }
+    };
+
+    function render() {
+      const t = i18n[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById("brandTitle").textContent = state.storeName;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
+      document.getElementById("settingsHeading").textContent = t.settingsHeading;
+      document.getElementById("waLabel").textContent = t.waLabel;
+      document.getElementById("storeNameLabel").textContent = t.storeNameLabel;
+      document.getElementById("saveSettingsBtn").textContent = t.saveBtn;
+      document.getElementById("clearCartBtn").textContent = t.clearBtn;
+      document.getElementById("checkoutBtn").textContent = t.checkoutBtn;
+
+      document.getElementById("waPhoneInput").value = state.waPhone;
+      document.getElementById("storeNameInput").value = state.storeName;
+
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = "";
+
+      products.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "item-card";
+        card.innerHTML = `
+          <div>
+            <span class="badge">${state.lang === "ar" ? item.tagAr : item.tagHe}</span>
+            <h2>${state.lang === "ar" ? item.nameAr : item.nameHe}</h2>
+            <p>${state.lang === "ar" ? item.descAr : item.descHe}</p>
+          </div>
+          <div class="price-row">
+            <span>${item.price} ₪</span>
+            <button class="btn" type="button" onclick="addToCart(${item.id})">${t.addBtn}</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      const total = state.cart.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById("cartSummary").textContent = t.cartSummary(state.cart.length);
+      document.getElementById("cartTotal").textContent = t.cartTotal(total);
+    }
+
+    function addToCart(id) {
+      const found = products.find((p) => p.id === id);
+      if (found) {
+        state.cart.push(found);
+        render();
+      }
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "he" : "ar";
+      render();
+    });
+
+    document.getElementById("settingsBtn").addEventListener("click", () => {
+      document.getElementById("settingsPanel").classList.toggle("open");
+      document.getElementById("settingsStatus").textContent = "";
+    });
+
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      const phone = document.getElementById("waPhoneInput").value.replace(/\D/g, "");
+      const name = document.getElementById("storeNameInput").value.trim() || "عالم هيفاء | HAYFA DIGITAL & BOUTIQUE";
+      state.waPhone = phone;
+      state.storeName = name;
+      localStorage.setItem("hayfa_wa_phone", phone);
+      localStorage.setItem("hayfa_store_name", name);
+      document.getElementById("settingsStatus").textContent = i18n[state.lang].savedMsg;
+      render();
+    });
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      state.cart = [];
+      render();
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      const t = i18n[state.lang];
+      if (!state.cart.length) {
+        alert(t.emptyCartMsg);
+        return;
+      }
+      const cleanPhone = state.waPhone.replace(/\D/g, "");
+      if (!cleanPhone) {
+        alert(t.noPhoneMsg);
+        document.getElementById("settingsPanel").classList.add("open");
+        return;
+      }
+
+      const lines = state.cart.map((item, idx) => `${idx + 1}. ${state.lang === "ar" ? item.nameAr : item.nameHe} (${item.price} ₪)`);
+      const total = state.cart.reduce((sum, item) => sum + item.price, 0);
+      const message = encodeURIComponent(`${state.storeName}\n\n${lines.join("\n")}\n\n${t.cartTotal(total)}`);
+      window.open(`https://wa.me/${cleanPhone}?text=${message}`, "_blank");
+    });
+
+    render();
+  </script>
+</body>
+</html>
